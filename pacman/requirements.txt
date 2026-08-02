@@ -1,0 +1,7 @@
+# Graphical Engine & Game Loop
+pygame>=2.5.2
+
+# Static Analysis & Linting (Mandatory per Chapter III.2)
+flake8>=6.1.0
+mypy>=1.8.0
+pydantic

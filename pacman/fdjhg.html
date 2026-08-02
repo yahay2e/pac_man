@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع فوري | حلول رقمية لتجار واتساب</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontsource: Cairo for Arabic -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.13/index.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 start-0 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/30">
+                    M
+                </div>
+                <span class="self-center text-2xl font-bold whitespace-nowrap text-slate-900">موقع<span class="text-blue-600">فوري</span></span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse gap-3">
+                <button onclick="scrollToSection('contact')" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-transform hover:scale-105 shadow-lg shadow-blue-500/30">
+                    اطلب موقعك الآن
+                </button>
+                <button data-collapse-toggle="navbar-sticky" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-slate-500 rounded-lg md:hidden hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-200" aria-controls="navbar-sticky" aria-expanded="false" id="menu-btn">
+                    <span class="sr-only">Open main menu</span>
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-slate-100 rounded-lg bg-slate-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li>
+                        <a href="#features" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-blue-600 md:p-0 transition-colors">المميزات</a>
+                    </li>
+                    <li>
+                        <a href="#pricing" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-blue-600 md:p-0 transition-colors">الباقات والأسعار</a>
+                    </li>
+                    <li>
+                        <a href="#faq" class="block py-2 px-3 text-slate-900 rounded hover:bg-slate-100 md:hover:bg-transparent md:hover:text-blue-600 md:p-0 transition-colors">الأسئلة الشائعة</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100 via-slate-50 to-slate-50 opacity-70"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-right space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-sm font-semibold mb-4 animate-pulse">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        متاح للبدء فوراً - تسليم خلال 48 ساعة
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight text-slate-900">
+                        حول مبيعات الواتساب إلى <br>
+                        <span class="gradient-text">متجر احترافي منظم</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        هل تعاني من فوضى الطلبات في رسائل الواتساب؟ نوفر لك كتالوج رقمي مع لوحة تحكم سهلة لإدارة منتجاتك، وزر ذكي يرسل تفاصيل المنتج للعميل تلقائياً.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="scrollToSection('pricing')" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-xl shadow-blue-500/30 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                            تصفح الباقات
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="openDemoModal()" class="px-8 py-4 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl font-bold text-lg shadow-sm transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                            شاهد مثال حي
+                            <i data-lucide="play-circle" class="w-5 h-5 text-blue-500"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="pt-8 flex items-center justify-center lg:justify-start gap-6 text-slate-500 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>بدون عمولة شهرية</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>تحكم كامل بالمنتجات</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <!-- Abstract Phone Mockup Representation -->
+                    <div class="relative w-72 h-[580px] bg-slate-900 rounded-[3rem] border-8 border-slate-800 shadow-2xl animate-float overflow-hidden z-20">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-800 rounded-b-xl z-30"></div>
+                        <div class="w-full h-full bg-white overflow-y-auto pt-8 px-4 pb-4 scrollbar-hide">
+                            <!-- Mock App Content -->
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xs">M</div>
+                                <div class="w-20 h-2 bg-slate-100 rounded-full"></div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <div class="w-full h-32 bg-slate-200 rounded-lg mb-3 overflow-hidden relative">
+                                        <img src="https://placehold.co/400x300/e2e8f0/94a3b8?text=Product+Image" alt="Product" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <div class="w-24 h-3 bg-slate-200 rounded mb-2"></div>
+                                            <div class="w-16 h-4 bg-blue-100 rounded text-blue-600 text-xs font-bold flex items-center px-2">250 MAD</div>
+                                        </div>
+                                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <div class="w-full h-32 bg-slate-200 rounded-lg mb-3 overflow-hidden relative">
+                                         <img src="https://placehold.co/400x300/e2e8f0/94a3b8?text=Product+Image" alt="Product" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <div class="w-24 h-3 bg-slate-200 rounded mb-2"></div>
+                                            <div class="w-16 h-4 bg-blue-100 rounded text-blue-600 text-xs font-bold flex items-center px-2">120 MAD</div>
+                                        </div>
+                                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Elements -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl -z-10"></div>
+                    <div class="absolute bottom-10 right-10 w-24 h-24 bg-purple-400/20 rounded-full blur-2xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem/Solution Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">لماذا تحتاج هذا الموقع؟</h2>
+                <p class="text-slate-600">نحن لا نبني مجرد مواقع، نحن نبني نظاماً ينظم تجارتك ويضاعف مبيعاتك.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="layout-grid" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">كتالوج منظم</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        اعرض منتجاتك بصور واضحة وأسعار محددة. وداعاً لإرسال الصور واحدة تلو الأخرى في المحادثات.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-green-200 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smartphone" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">زر واتساب الذكي</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        عندما يضغط العميل على زر الطلب، تصلك رسالة جاهزة تحتوي على اسم المنتج والسعر والكمية. توفير للوقت وجهد.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-purple-200 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="settings" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">لوحة تحكم سهلة</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        أضف منتجات جديدة، عدّل الأسعار، أو احذف السلع المنتهية بنفسك من هاتفك دون الحاجة لمبرمج.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+             <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
+             <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">باقات تناسب الجميع</h2>
+                <p class="text-slate-600">اختر الباقة التي تناسب حجم تجارتك. دفع لمرة واحدة فقط.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">الموقع التعريفي</h3>
+                    <p class="text-slate-500 text-sm mb-6">للأطباء، الحرفيين، والمكاتب</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">800</span>
+                        <span class="text-slate-500">درهم</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>3 صفحات (الرئيسية، من نحن، تواصل)</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>تصميم متجاوب مع الجوال</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>ربط مع خرائط جوجل</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('basic')" class="w-full py-3 rounded-xl border border-blue-600 text-blue-600 font-bold hover:bg-blue-50 transition-colors">
+                        اختر هذه الباقة
+                    </button>
+                </div>
+
+                <!-- Pro Plan (Highlighted) -->
+                <div class="bg-white rounded-2xl shadow-xl border-2 border-blue-500 p-8 relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
+                        الأكثر طلباً
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">كتالوج المنتجات</h3>
+                    <p class="text-slate-500 text-sm mb-6">لتجار واتساب والمتاجر الصغيرة</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">1,500</span>
+                        <span class="text-slate-500">درهم</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>عرض غير محدود للمنتجات</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span><strong>لوحة تحكم</strong> لإدارة المنتجات</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>زر واتساب ذكي لكل منتج</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>تسليم خلال 48 ساعة</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('catalog')" class="w-full py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30">
+                        ابدأ الآن
+                    </button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">الباقة الاحترافية</h3>
+                    <p class="text-slate-500 text-sm mb-6">للمتاجر الكبيرة</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">2,500+</span>
+                        <span class="text-slate-500">درهم</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>كل مميزات باقة الكتالوج</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>نظام بحث وتصنيف متقدم</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>صفحات إضافية مخصصة</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>
+                            <span>دعم فني مميز</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('premium')" class="w-full py-3 rounded-xl border border-blue-600 text-blue-600 font-bold hover:bg-blue-50 transition-colors">
+                        تواصل معنا
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl font-bold text-slate-900 mb-12 text-center">الأسئلة الشائعة</h2>
+            
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-6 bg-slate-50 hover:bg-slate-100 transition-colors text-right" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900">هل أحتاج لخبرة تقنية لإدارة الموقع؟</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden p-6 bg-white text-slate-600 border-t border-slate-100">
+                        لا أبداً. لوحة التحكم مصممة لتكون سهلة جداً مثل استخدام تطبيقات التواصل الاجتماعي. يمكنك إضافة الصور والأسعار بضغطة زر.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-6 bg-slate-50 hover:bg-slate-100 transition-colors text-right" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900">كم يستغرق تسليم الموقع؟</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden p-6 bg-white text-slate-600 border-t border-slate-100">
+                        نحن نلتزم بتسليم موقع كتالوج المنتجات خلال 48 ساعة كحد أقصى من استلامنا للمحتوى (الصور والنصوص).
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button class="w-full flex items-center justify-between p-6 bg-slate-50 hover:bg-slate-100 transition-colors text-right" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900">هل هناك رسوم شهرية؟</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div class="hidden p-6 bg-white text-slate-600 border-t border-slate-100">
+                        لا، الدفع لمرة واحدة فقط مقابل تصميم وبرمجة الموقع. ستحتاج فقط لتجديد الاستضافة والدومين سنوياً (بتكلفة رمزية).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">جاهز لتنظيم تجارتك؟</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto mb-10 text-lg">
+                احصل على استشارة مجانية وعرض سعر خاص لأول 5 عملاء هذا الشهر.
+            </p>
+            
+            <form id="contactForm" class="max-w-md mx-auto bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10 text-right" onsubmit="handleContactSubmit(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-300 mb-2">الاسم الكامل</label>
+                    <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="محمد العلوي">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-300 mb-2">رقم الهاتف (واتساب)</label>
+                    <input type="tel" required class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="0600000000">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-slate-300 mb-2">نوع النشاط التجاري</label>
+                    <select class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all">
+                        <option>بيع منتجات عبر واتساب</option>
+                        <option>خدمات (طبيب، حلاق، مطعم...)</option>
+                        <option>أخرى</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-colors shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
+                    إرسال الطلب
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">M</div>
+                    <span class="text-xl font-bold text-white">موقع<span class="text-blue-500">فوري</span></span>
+                </div>
+                <div class="text-sm">
+                    &copy; 2026 جميع الحقوق محفوظة. صمم بفخر في المغرب.
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDemoModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden relative">
+                <button onclick="closeDemoModal()" class="absolute top-4 right-4 z-10 bg-white/80 p-2 rounded-full hover:bg-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6 text-slate-800"></i>
+                </button>
+                <div class="aspect-video bg-slate-100 flex items-center justify-center flex-col text-center p-8">
+                    <i data-lucide="play-circle" class="w-16 h-16 text-blue-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">فيديو توضيحي</h3>
+                    <p class="text-slate-600">هنا سيتم عرض فيديو يشرح كيفية عمل لوحة التحكم وزر الواتساب الذكي.</p>
+                    <p class="text-sm text-slate-400 mt-4">(Placeholder for Video Embed)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-6 py-4 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <div>
+            <h4 class="font-bold">تم الإرسال بنجاح!</h4>
+            <p class="text-sm text-green-100">سنتواصل معك قريباً عبر واتساب.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const navbarSticky = document.getElementById('navbar-sticky');
+        
+        menuBtn.addEventListener('click', () => {
+            navbarSticky.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile menu if open
+                navbarSticky.classList.add('hidden');
+            }
+        }
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('[data-lucide="chevron-down"]');
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Demo Modal
+        function openDemoModal() {
+            document.getElementById('demoModal').classList.remove('hidden');
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demoModal').classList.add('hidden');
+        }
+
+        // Form Handling
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            // Simulate API call
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> جاري الإرسال...';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                lucide.createIcons();
+                e.target.reset();
+                
+                // Show Toast
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            }, 1500);
+        }
+
+        function selectPlan(plan) {
+            scrollToSection('contact');
+            // Pre-select logic could go here if we had a more complex form
+            console.log(`Selected plan: ${plan}`);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+    </script>
+</body>
+</html>
