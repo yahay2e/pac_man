@@ -7,7 +7,7 @@ from ghost import Ghost
 try:
     import pygame as py
 except Exception:
-    print("not found pygame")
+    print("not found py")
     exit()
 
 
@@ -42,17 +42,18 @@ class LevelBuilder():
         self.set_pacgum()
         self.set_superpacgum()
 
-    def set_pacgum(self) -> list:
-        """Generate Pacgum coordinates strictly avoiding walls, ghosts, and super-pacgum corners."""
-        
+    def set_pacgum(self) -> None:
+        """Generate Pacgum coordinates strictly avoiding walls, ghosts,
+        and super-pacgum corners."""
 
     def set_ghosts(self) -> list:
-        """Set the 4 ghosts positions in the four corners of the maze accurately."""
+        """Set the 4 ghosts positions in the four corners of the maze
+        accurately."""
         top_left: Tuple[int, int] = (0, 0)
         top_right: Tuple[int, int] = (self.width - 1, 0)
         bottom_left: Tuple[int, int] = (0, self.height - 1)
         bottom_right: Tuple[int, int] = (self.width - 1, self.height - 1)
-        
+
         self.ghost_positions = [top_left, top_right, bottom_left, bottom_right]
         return self.ghost_positions
 
@@ -79,10 +80,12 @@ class Render():
         self.playing = False
         self.levelbuilder.set_pacgum()
         self.levelbuilder.set_superpacgum()
-        self.ghost = self.levelbuilder.ghost_positions()
-        self.player = Player((self.levelbuilder.width // 2, self.levelbuilder.height // 2))
+        self.ghost = self.levelbuilder.ghost_positions
+        self.player = Player((self.levelbuilder.width // 2,
+                              self.levelbuilder.height // 2),
+                             self.parser.lives)
         self.assets = {
-            "pac_man": py.image.load()   
+            "pac_man": py.image.load
         }
 
     def world_to_screen(self, x: int, y: int) -> Tuple[int, int]:
@@ -96,50 +99,51 @@ class Render():
     def run(self) -> None:
             running = True
             dynamic_scale = min(
-                1024 // self.levelbuilder.width, 768 // self.levelbuilder.height)
-                
+                1024 // self.levelbuilder.width,
+                768 // self.levelbuilder.height)
             while running:
                 # 1. معالجة الأحداث وحركة اللاعب
-                for event in pygame.event.get():
-                    if event.type == pygame.QUIT:
+                for event in py.event.get():
+                    if event.type == py.QUIT:
                         running = False
-                    elif event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_ESCAPE:
+                    elif event.type == py.KEYDOWN:
+                        if event.key == py.K_ESCAPE:
                             running = False
-                        elif event.key == pygame.K_EQUALS:
-                            if self.zoom <= 1.8: self.zoom += 0.1
-                        elif event.key == pygame.K_MINUS:
-                            if self.zoom >= 0.8: self.zoom -= 0.1
-                        elif event.key == pygame.K_SPACE:
+                        elif event.key == py.K_EQUALS:
+                            if self.zoom <= 1.8:
+                                self.zoom += 0.1
+                        elif event.key == py.K_MINUS:
+                            if self.zoom >= 0.8:
+                                self.zoom -= 0.1
+                        elif event.key == py.K_SPACE:
                             self.playing = not self.playing
 
                         # التقاط أسهم الحركة وتنفيذ الحركة والأكل فوراً
                         move_dir = None
-                        if event.key in (pygame.K_UP, pygame.K_w):
+                        if event.key in (py.K_UP, py.K_w):
                             move_dir = (0, -1)
-                        elif event.key in (pygame.K_DOWN, pygame.K_s):
+                        elif event.key in (py.K_DOWN, py.K_s):
                             move_dir = (0, 1)
-                        elif event.key in (pygame.K_LEFT, pygame.K_a):
+                        elif event.key in (py.K_LEFT, py.K_a):
                             move_dir = (-1, 0)
-                        elif event.key in (pygame.K_RIGHT, pygame.K_d):
+                        elif event.key in (py.K_RIGHT, py.K_d):
                             move_dir = (1, 0)
 
-
-                    elif event.type == pygame.MOUSEBUTTONDOWN:
+                    elif event.type == py.MOUSEBUTTONDOWN:
                         self.dragging = True
                         self.drag_start = event.pos
-                    elif event.type == pygame.MOUSEMOTION and self.dragging:
+                    elif event.type == py.MOUSEMOTION and self.dragging:
                         dx = event.pos[0] - self.drag_start[0]
                         dy = event.pos[1] - self.drag_start[1]
                         self.pen = (self.pen[0] + dx, self.pen[1] + dy)
                         self.drag_start = event.pos
-                    elif event.type == pygame.MOUSEBUTTONUP:
+                    elif event.type == py.MOUSEBUTTONUP:
                         self.dragging = False
 
                 if not running:
                     break
 
-                pygame.display.update()
+                py.display.update()
                 self.clock.tick(60)
 
-            pygame.quit()
+            py.quit()
