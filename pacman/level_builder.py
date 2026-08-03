@@ -27,7 +27,7 @@ class LevelBuilder():
         self.height: int = self.level[self.cur_level].height
         self.ghost_positions: list = []
         self.level_max_time = data.level_max_time
-        self.chosen_pacgum_spots: list
+        self.chosen_pacgum_spots: list = []
         try:
             if cur_level == 0:
                 seed = 42
@@ -45,6 +45,11 @@ class LevelBuilder():
     def set_pacgum(self) -> None:
         """Generate Pacgum coordinates strictly avoiding walls, ghosts,
         and super-pacgum corners."""
+        # for a, row in enumerate(self.maze._maze):
+        #     for b, tile in enumerate(row):
+        #         x, y = self.
+        #         if tile & 1:
+        #             py.draw.line
 
     def set_ghosts(self) -> list:
         """Set the 4 ghosts positions in the four corners of the maze
@@ -62,7 +67,7 @@ class LevelBuilder():
         top_right: Tuple = (0, self.width - 1)
         bottom_left: Tuple = (self.height - 1, 0)
         bottom_right: Tuple = (self.height - 1, self.width - 1)
-        self.ghost_positions.extend([top_left, top_right, bottom_left,
+        self.chosen_pacgum_spots.extend([top_left, top_right, bottom_left,
                                      bottom_right])
 
 
@@ -71,37 +76,62 @@ class Render():
         self.parser = parser
         self.levelbuilder = levelbuilder
         py.init()
-        self.pen = py.display.set_mod((1024, 768))
+        self.screen = py.display.set_mode((1024, 768))
         py.display.set_caption("Pac-Man")
-        self.clock = py.time.clock()
+        self.clock = py.time.Clock()
         self.zoom = 1.0
         self.pen = (0, 0)
         self.dragging = False
         self.playing = False
         self.levelbuilder.set_pacgum()
         self.levelbuilder.set_superpacgum()
-        self.ghost = self.levelbuilder.ghost_positions
-        self.player = Player((self.levelbuilder.width // 2,
-                              self.levelbuilder.height // 2),
-                             self.parser.lives)
-        self.assets = {
-            "pac_man": py.image.load
-        }
+        self.ghost = []
+        colors = ["red", "pink", "cyan", "orange"]
+        for idx, pos in enumerate(self.levelbuilder.ghost_positions):
+            self.ghost.append(Ghost(pos, colors[idx]))
+        self.ghost_move_counter = 0
+        self.start_x = self.levelbuilder.width // 2
+        self.start_y = self.levelbuilder.height // 2
+        self.player = Player((self.start_x, self.start_y),
+                             self.levelbuilder.lives)
+        self.dynamic_scale = min(
+                        1024 // self.levelbuilder.width,
+                        768 // self.levelbuilder.height)
+        
+        # self.assets = {
+        #     "pac_man": py.image.load()
+        # }
 
     def world_to_screen(self, x: int, y: int) -> Tuple[int, int]:
         """Convert world coordinates to screen pixel coordinates."""
-        dynamic_scale = min(
-            1024 // self.levelbuilder.width, 768 // self.levelbuilder.height)
-        screen_x = int(self.pen[0] + x * self.zoom * dynamic_scale)
-        screen_y = int(self.pen[1] + y * self.zoom * dynamic_scale)
+        screen_x = int(self.pen[0] + x * self.zoom * self.dynamic_scale)
+        screen_y = int(self.pen[1] + y * self.zoom * self.dynamic_scale)
         return (screen_x, screen_y)
+    
+    def draw_maze(self) -> None:
+        square_size = int(self.dynamic_scale * self.zoom)
+        for y, row in enumerate(self.levelbuilder.maze._maze):
+            for x, tile in enumerate(row):
+                screen_x, screen_y = self.world_to_screen(x, y)
+                
+                # رسم مربعات رقم 42 المغلقة في المنتصف
+                if tile == 15:
+                    py.draw.rect(self.screen, "blue", (screen_x, screen_y, square_size, square_size))
+                else:
+                    thickness = 2
+                    if tile & 1:  # جدار علوي
+                        py.draw.line(self.screen, "blue", (screen_x, screen_y), (screen_x + square_size, screen_y), thickness)
+                    if tile & 2:  # جدار أيمن
+                        py.draw.line(self.screen, "blue", (screen_x + square_size, screen_y), (screen_x + square_size, screen_y + square_size), thickness)
+                    if tile & 4:  # جدار سفلي
+                        py.draw.line(self.screen, "blue", (screen_x, screen_y + square_size), (screen_x + square_size, screen_y + square_size), thickness)
+                    if tile & 8:  # جدار أيسر
+                        py.draw.line(self.screen, "blue", (screen_x, screen_y), (screen_x, screen_y + square_size), thickness)
 
     def run(self) -> None:
             running = True
-            dynamic_scale = min(
-                1024 // self.levelbuilder.width,
-                768 // self.levelbuilder.height)
             while running:
+                square_size = int(self.dynamic_scale * self.zoom)
                 # 1. معالجة الأحداث وحركة اللاعب
                 for event in py.event.get():
                     if event.type == py.QUIT:
@@ -135,13 +165,15 @@ class Render():
                     elif event.type == py.MOUSEMOTION and self.dragging:
                         dx = event.pos[0] - self.drag_start[0]
                         dy = event.pos[1] - self.drag_start[1]
-                        self.pen = (self.pen[0] + dx, self.pen[1] + dy)
+                        self.screen = (self.pen[0] + dx, self.pen[1] + dy)
                         self.drag_start = event.pos
                     elif event.type == py.MOUSEBUTTONUP:
                         self.dragging = False
 
+                self.screen.fill("black")
                 if not running:
                     break
+                self.draw_maze()
 
                 py.display.update()
                 self.clock.tick(60)
