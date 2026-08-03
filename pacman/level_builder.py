@@ -68,7 +68,7 @@ class LevelBuilder():
         bottom_left: Tuple = (self.height - 1, 0)
         bottom_right: Tuple = (self.height - 1, self.width - 1)
         self.chosen_pacgum_spots.extend([top_left, top_right, bottom_left,
-                                     bottom_right])
+                                         bottom_right])
 
 
 class Render():
@@ -116,17 +116,32 @@ class Render():
                 
                 # رسم مربعات رقم 42 المغلقة في المنتصف
                 if tile == 15:
-                    py.draw.rect(self.screen, "blue", (screen_x, screen_y, square_size, square_size))
+                    py.draw.rect(self.screen, "blue", (screen_x, screen_y,
+                                                       square_size,
+                                                       square_size))
                 else:
                     thickness = 2
                     if tile & 1:  # جدار علوي
-                        py.draw.line(self.screen, "blue", (screen_x, screen_y), (screen_x + square_size, screen_y), thickness)
+                        py.draw.line(self.screen, "blue", (screen_x, screen_y),
+                                     (screen_x + square_size, screen_y),
+                                     thickness)
                     if tile & 2:  # جدار أيمن
-                        py.draw.line(self.screen, "blue", (screen_x + square_size, screen_y), (screen_x + square_size, screen_y + square_size), thickness)
+                        py.draw.line(self.screen, "blue", (screen_x +
+                                                           square_size,
+                                                           screen_y),
+                                     (screen_x + square_size,
+                                      screen_y + square_size),
+                                     thickness)
                     if tile & 4:  # جدار سفلي
-                        py.draw.line(self.screen, "blue", (screen_x, screen_y + square_size), (screen_x + square_size, screen_y + square_size), thickness)
+                        py.draw.line(self.screen, "blue", (screen_x,
+                                                           screen_y + square_size),
+                                     (screen_x + square_size, screen_y + square_size),
+                                     thickness)
                     if tile & 8:  # جدار أيسر
-                        py.draw.line(self.screen, "blue", (screen_x, screen_y), (screen_x, screen_y + square_size), thickness)
+                        py.draw.line(self.screen, "blue", (screen_x,
+                                                           screen_y),(screen_x,
+                                                                      screen_y + square_size),
+                                                           thickness)
 
     def run(self) -> None:
             running = True
@@ -165,7 +180,7 @@ class Render():
                     elif event.type == py.MOUSEMOTION and self.dragging:
                         dx = event.pos[0] - self.drag_start[0]
                         dy = event.pos[1] - self.drag_start[1]
-                        self.screen = (self.pen[0] + dx, self.pen[1] + dy)
+                        self.pen = (self.pen[0] + dx, self.pen[1] + dy)
                         self.drag_start = event.pos
                     elif event.type == py.MOUSEBUTTONUP:
                         self.dragging = False
