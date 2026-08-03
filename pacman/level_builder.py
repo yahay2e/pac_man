@@ -51,7 +51,7 @@ class LevelBuilder():
         #         if tile & 1:
         #             py.draw.line
 
-    def set_ghosts(self) -> list:
+    def set_ghosts(self) -> None:
         """Set the 4 ghosts positions in the four corners of the maze
         accurately."""
         top_left: Tuple[int, int] = (0, 0)
@@ -60,7 +60,6 @@ class LevelBuilder():
         bottom_right: Tuple[int, int] = (self.width - 1, self.height - 1)
 
         self.ghost_positions = [top_left, top_right, bottom_left, bottom_right]
-        return self.ghost_positions
 
     def set_superpacgum(self) -> None:
         top_left: Tuple = (0, 0)
