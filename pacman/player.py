@@ -10,29 +10,29 @@ class Player:
 
     def move(self, direction: Tuple[int, int], maze_matrix: List[List[int]]) -> bool:
         """Attempt to move player one step in the given direction."""
-        dx, dy = direction
-        height = len(maze_matrix)
-        width = len(maze_matrix[0])
-        
-        target_x = self.x + dx
-        target_y = self.y + dy
+        new_x = self.x + direction[0]
+        new_y = self.y + direction[1]
+        tile = maze_matrix[self.y][self.x]
+        if maze_matrix[new_y][new_x] != 15:
+            if direction == (-1, 0) and tile & 1 == 0:
+                self.x = new_x
+                self.y = new_y
+                return True
+            elif direction == (1, 0) and tile & 4 == 0:
+                self.x = new_x
+                self.y = new_y
+                return True
+            elif direction == (0, 1) and tile & 2 == 0:
+                self.x = new_x
+                self.y = new_y
 
-        # التحقق من حدود المتاهة
-        if not (0 <= target_x < width and 0 <= target_y < height):
-            return False
-
-        current_tile = maze_matrix[self.y][self.x]
-        
-        # فحص الجدران بنظام البتات (Bitmask)
-        if dy == -1 and (current_tile & 1): return False  # جدار في الأعلى
-        if dx == 1 and (current_tile & 2): return False   # جدار في اليمين
-        if dy == 1 and (current_tile & 4): return False   # جدار في الأسفل
-        if dx == -1 and (current_tile & 8): return False  # جدار في اليسار
-
-        # الانتقال وتأكيد الحركة
-        self.x = target_x
-        self.y = target_y
-        return True
+                return True
+            elif direction == (0, -1) and tile & 8 == 0:
+                self.x = new_x
+                self.y = new_y
+                return True
+        return False
+            
 
     def update(self, maze_matrix: List[List[int]]) -> None:
         pass
