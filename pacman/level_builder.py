@@ -23,11 +23,13 @@ class LevelBuilder():
         self.points_per_super_pacgum = data.points_per_super_pacgum
         self.points_per_pacgum = data.points_per_pacgum
         self.seed = data.seed
-        self.width: int = self.level[self.cur_level].width
-        self.height: int = self.level[self.cur_level].height
+        self.width: int = data.level[cur_level].width
+        self.height: int = data.level[cur_level].height
         self.ghost_positions: list = []
         self.level_max_time = data.level_max_time
-        self.chosen_pacgum_spots: list = []
+        self.superpacgum_spots: list = []
+        self.pacgum_spots: list = []
+        self.center = (self.width // 2  , self.height // 2)
         try:
             if cur_level == 0:
                 seed = 42
@@ -39,19 +41,31 @@ class LevelBuilder():
         except Exception as e:
             print(e)
             self.maze = MazeGenerator(perfect=False)
-        self.set_pacgum()
+        x, y = self.width // 2, self.height // 2
+        
+        # 2. إذا كان المركز جداراً مغلقاً (42)، انزل أو اصعد خلية واحدة فارغة تلقائياً
+        if self.maze._maze[y][x] == 15:
+            for dy in [-1, 1, -2, 2]:
+                if self.maze._maze[y + dy][x] != 15:
+                    y += dy
+                    break
+                    
+        self.center = (x, y)
         self.set_superpacgum()
+        self.set_pacgum()
 
     def set_pacgum(self) -> None:
         """Generate Pacgum coordinates strictly avoiding walls, ghosts,
         and super-pacgum corners."""
-        # for a, row in enumerate(self.maze._maze):
-        #     for b, tile in enumerate(row):
-        #         x, y = self.
-        #         if tile & 1:
-        #             py.draw.line
+        forbidden_spots = set(self.superpacgum_spots)
+        forbidden_spots.add(self.center)
+        for y, row in enumerate(self.maze._maze):
+            for x, tile in enumerate(row):
+                if (x, y) not in forbidden_spots and tile != 15:
+                    if random.randint(1, 100) <= 80:
+                        self.pacgum_spots.append((x, y))
 
-    def set_ghosts(self) -> None:
+    def set_ghosts(self) -> list:
         """Set the 4 ghosts positions in the four corners of the maze
         accurately."""
         top_left: Tuple[int, int] = (0, 0)
@@ -60,13 +74,14 @@ class LevelBuilder():
         bottom_right: Tuple[int, int] = (self.width - 1, self.height - 1)
 
         self.ghost_positions = [top_left, top_right, bottom_left, bottom_right]
+        return self.ghost_positions
 
     def set_superpacgum(self) -> None:
         top_left: Tuple = (0, 0)
-        top_right: Tuple = (0, self.width - 1)
-        bottom_left: Tuple = (self.height - 1, 0)
-        bottom_right: Tuple = (self.height - 1, self.width - 1)
-        self.chosen_pacgum_spots.extend([top_left, top_right, bottom_left,
+        top_right: Tuple = (0, self.height - 1)
+        bottom_left: Tuple = (self.width - 1, 0)
+        bottom_right: Tuple = (self.width - 1, self.height - 1)
+        self.superpacgum_spots.extend([top_left, top_right, bottom_left,
                                          bottom_right])
 
 
@@ -106,7 +121,7 @@ class Render():
         screen_x = int(self.pen[0] + x * self.zoom * self.dynamic_scale)
         screen_y = int(self.pen[1] + y * self.zoom * self.dynamic_scale)
         return (screen_x, screen_y)
-    
+
     def draw_maze(self) -> None:
         square_size = int(self.dynamic_scale * self.zoom)
         for y, row in enumerate(self.levelbuilder.maze._maze):
@@ -128,24 +143,47 @@ class Render():
                         py.draw.line(self.screen, "blue", (screen_x +
                                                            square_size,
                                                            screen_y),
-                                     (screen_x + square_size,
-                                      screen_y + square_size),
+                                     (screen_x + square_size, screen_y + square_size),
                                      thickness)
                     if tile & 4:  # جدار سفلي
                         py.draw.line(self.screen, "blue", (screen_x,
                                                            screen_y + square_size),
-                                     (screen_x + square_size, screen_y + square_size),
-                                     thickness)
+                                     (screen_x + square_size, screen_y + square_size), thickness)
                     if tile & 8:  # جدار أيسر
                         py.draw.line(self.screen, "blue", (screen_x,
-                                                           screen_y),(screen_x,
-                                                                      screen_y + square_size),
-                                                           thickness)
+                                                           screen_y), (screen_x,
+                                                                       screen_y + square_size), thickness)
+
+    def draw_supergum(self) -> None:
+        square_size = int(self.dynamic_scale * self.zoom)
+        for x, y in self.levelbuilder.superpacgum_spots:
+            screen_x, screen_y = self.world_to_screen(x, y)
+            center_x = screen_x + (square_size // 2)
+            center_y = screen_y + (square_size // 2)
+            
+            # دائرة كبيرة بنصف قطر يعادل ربع حجم المربع
+            radius = max(6, square_size // 4)
+            py.draw.circle(self.screen, "yellow", (center_x, center_y), radius)
+        
+        for x, y in self.levelbuilder.pacgum_spots:
+            screen_x, screen_y = self.world_to_screen(x, y)
+            center_x = screen_x + (square_size // 2)
+            center_y = screen_y + (square_size // 2)
+            
+            py.draw.circle(self.screen, "white", (center_x, center_y), 3)
+
+    def draw_player(self) -> None:
+        square_size = int(self.dynamic_scale * self.zoom)
+        x, y = self.levelbuilder.center
+        screen_x, screen_y = self.world_to_screen(x, y)
+        center_x = screen_x + (square_size // 2)
+        center_y = screen_y + (square_size // 2)
+        radius = max(6, square_size // 4)
+        py.draw.circle(self.screen, "red", (center_x, center_y), radius)
 
     def run(self) -> None:
             running = True
             while running:
-                square_size = int(self.dynamic_scale * self.zoom)
                 # 1. معالجة الأحداث وحركة اللاعب
                 for event in py.event.get():
                     if event.type == py.QUIT:
@@ -163,7 +201,7 @@ class Render():
                             self.playing = not self.playing
 
                         # التقاط أسهم الحركة وتنفيذ الحركة والأكل فوراً
-                        move_dir = None
+                        move_dir: tuple | None = None
                         if event.key in (py.K_UP, py.K_w):
                             move_dir = (0, -1)
                         elif event.key in (py.K_DOWN, py.K_s):
@@ -183,12 +221,14 @@ class Render():
                         self.drag_start = event.pos
                     elif event.type == py.MOUSEBUTTONUP:
                         self.dragging = False
-
+                if move_dir:
+                    self.player.move(move_dir, self.levelbuilder.maze._maze)
                 self.screen.fill("black")
                 if not running:
                     break
                 self.draw_maze()
-
+                self.draw_supergum()
+                self.draw_player()
                 py.display.update()
                 self.clock.tick(60)
 
